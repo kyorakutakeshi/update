@@ -33,6 +33,7 @@ export { PlainSettings, Settings };
 
 import { enableStyle, initStyles } from "@api/Styles";
 import { openSettingsTabModal, UpdaterTab } from "@components/settings";
+import { FORCE_UPDATER_ACTIVE } from "@equicordplugins/resoForceUpdate";
 import { debounce } from "@shared/debounce";
 import { StartAt } from "@utils/types";
 import { SettingsRouter } from "@webpack/common";
@@ -122,7 +123,7 @@ async function syncSettings() {
 let notifiedForUpdatesThisSession = false;
 
 async function runUpdateCheck() {
-    if (IS_UPDATER_DISABLED) return;
+    if (IS_UPDATER_DISABLED || FORCE_UPDATER_ACTIVE) return;
 
     try {
         const isOutdated = await checkForUpdates();
